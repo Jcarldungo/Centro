@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu - Centro Café</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Header controls for sort & search */
+    .header-controls {
+      margin-top: 1rem;
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    #sort, #search {
+      padding: 0.8rem 1rem;
+      border-radius: 25px;
+      border: 2px solid #d62828;
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 1rem;
+      background-color: #f4eceb;
+      color: #b22222;
+      transition: all 0.3s ease;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    #sort:hover, #search:hover {
+      background-color: #e8e0de;
+      border-color: #a31d1d;
+      color: #800000;
+      box-shadow: 0 4px 12px rgba(214, 40, 40, 0.4);
+    }
+
+    #sort:focus, #search:focus {
+      outline: none;
+      border-color: #a31d1d;
+      box-shadow: 0 0 8px rgba(214, 40, 40, 0.3);
+    }
+
+    #search {
+      width: 250px;
+      cursor: text;
+    }
+
+    #search::placeholder {
+      color: #a31d1d;
+      opacity: 0.7;
+    }
+
+    /* Rating stars */
+/* Rating stars */
+.rating {
+  display: flex;
+  justify-content: center; /* centers stars */
+  gap: 5px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  color: #ccc;
+  margin: 5px 0;
+}
+
+.rating .star.filled {
+  color: #f4c430; /* gold for filled star */
+}
+
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav>
+    <img src="images/centro-logo.jpeg" alt="Centro Café Logo" class="logo" />
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="feature.html">Feature</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <h1>Our Products</h1>
+    <p>Browse our menu items. Click "Order Now" to place your order or learn more.</p>
+
+    <div class="header-controls">
+      <select id="sort">
+        <option value="default">Default</option>
+        <option value="popularity">Popularity</option>
+        <option value="price-low">Price: Low to High</option>
+        <option value="price-high">Price: High to Low</option>
+        <option value="newest">Newest</option>
+      </select>
+      <input type="text" id="search" placeholder="Search products..." />
+    </div>
+  </header>
+
+  <!-- Menu Items -->
+  <main>
+    <section class="menu-items" id="menu-items">
+      <!-- Product items -->
+      <div class="item" data-price="120" data-rating="4" data-date="2025-01-01">
+        <img src="images/NGEK.jpg" alt="Kapeng Barako" />
+        <h3>Kapeng Barako</h3>
+        <p>Bold and proudly Filipino—locally sourced barako coffee.</p>
+        <p><strong>Price:</strong> ₱120</p>
+        <div class="rating" data-rating="4">
+          <span class="star" data-value="1">&#9734;</span>
+          <span class="star" data-value="2">&#9734;</span>
+          <span class="star" data-value="3">&#9734;</span>
+          <span class="star" data-value="4">&#9734;</span>
+          <span class="star" data-value="5">&#9734;</span>
+        </div>
+        <a href="order-item.html?name=Kapeng%20Barako&image=images/NGEK.jpg&desc=Bold%20and%20proudly%20Filipino%E2%80%94locally%20sourced%20barako%20coffee." class="btn-more">Order Now</a>
+      </div>
+
+      <div class="item" data-price="250" data-rating="4" data-date="2025-02-01">
+        <img src="images/kare-kare.jpg" alt="Crispy Kare-Kare" />
+        <h3>Crispy Kare-Kare</h3>
+        <p>Crispy pork with creamy peanut sauce and bagoong.</p>
+        <p><strong>Price:</strong> ₱250</p>
+        <div class="rating" data-rating="4">
+          <span class="star" data-value="1">&#9734;</span>
+          <span class="star" data-value="2">&#9734;</span>
+          <span class="star" data-value="3">&#9734;</span>
+          <span class="star" data-value="4">&#9734;</span>
+          <span class="star" data-value="5">&#9734;</span>
+        </div>
+        <a href="order-item.html?name=Crispy%20Kare-Kare&image=images/kare-kare.jpg&desc=Crispy%20pork%20with%20creamy%20peanut%20sauce%20and%20bagoong." class="btn-more">Order Now</a>
+      </div>
+
+      <div class="item" data-price="280" data-rating="5" data-date="2025-03-01">
+        <img src="images/beef-kaldereta.jpg" alt="Beef Kaldereta" />
+        <h3>Beef Kaldereta</h3>
+        <p>Hearty beef stew with vegetables in rich tomato sauce.</p>
+        <p><strong>Price:</strong> ₱280</p>
+        <div class="rating" data-rating="5">
+          <span class="star" data-value="1">&#9734;</span>
+          <span class="star" data-value="2">&#9734;</span>
+          <span class="star" data-value="3">&#9734;</span>
+          <span class="star" data-value="4">&#9734;</span>
+          <span class="star" data-value="5">&#9734;</span>
+        </div>
+        <a href="order-item.html?name=Beef%20Kaldereta&image=images/beef-kaldereta.jpg&desc=Hearty%20beef%20stew%20with%20vegetables%20in%20rich%20tomato%20sauce." class="btn-more">Order Now</a>
+      </div>
+
+      <div class="item" data-price="180" data-rating="5" data-date="2025-04-01">
+        <img src="images/dubai-chocolate.jpg" alt="Dubai Chocolate" />
+        <h3>Dubai Chocolate</h3>
+        <p>Rich chocolate dessert with premium Dubai cocoa.</p>
+        <p><strong>Price:</strong> ₱180</p>
+        <div class="rating" data-rating="5">
+          <span class="star" data-value="1">&#9734;</span>
+          <span class="star" data-value="2">&#9734;</span>
+          <span class="star" data-value="3">&#9734;</span>
+          <span class="star" data-value="4">&#9734;</span>
+          <span class="star" data-value="5">&#9734;</span>
+        </div>
+        <a href="order-item.html?name=Dubai%20Chocolate&image=images/dubai-chocolate.jpg&desc=Rich%20chocolate%20dessert%20with%20premium%20Dubai%20cocoa." class="btn-more">Order Now</a>
+      </div>
+
+      <div class="item" data-price="150" data-rating="4" data-date="2025-05-01">
+        <img src="images/barako-coffee.jpeg" alt="Centro Coffee" />
+        <h3>Centro Coffee</h3>
+        <p>Signature coffee blend, freshly brewed for you.</p>
+        <p><strong>Price:</strong> ₱150</p>
+        <div class="rating" data-rating="4">
+          <span class="star" data-value="1">&#9734;</span>
+          <span class="star" data-value="2">&#9734;</span>
+          <span class="star" data-value="3">&#9734;</span>
+          <span class="star" data-value="4">&#9734;</span>
+          <span class="star" data-value="5">&#9734;</span>
+        </div>
+        <a href="order-item.html?name=Centro%20Coffee&image=images/barako-coffee.jpeg&desc=Signature%20coffee%20blend,%20freshly%20brewed%20for%20you." class="btn-more">Order Now</a>
+      </div>
+
+      <div class="item" data-price="130" data-rating="4" data-date="2025-06-01">
+        <img src="images/biscoff.jpg" alt="Biscoff Foam" />
+        <h3>Biscoff Foam</h3>
+        <p>Creamy Biscoff-flavored foam topping your favorite drink.</p>
+        <p><strong>Price:</strong> ₱130</p>
+        <div class="rating" data-rating="4">
+          <span class="star" data-value="1">&#9734;</span>
+          <span class="star" data-value="2">&#9734;</span>
+          <span class="star" data-value="3">&#9734;</span>
+          <span class="star" data-value="4">&#9734;</span>
+          <span class="star" data-value="5">&#9734;</span>
+        </div>
+        <a href="order-item.html?name=Biscoff%20Foam&image=images/biscoff.jpg&desc=Creamy%20Biscoff-flavored%20foam%20topping%20your%20favorite%20drink." class="btn-more">Order Now</a>
+      </div>
+
+      <div class="item" data-price="200" data-rating="4" data-date="2025-07-01">
+        <img src="images/chickenfingers.jpg" alt="Chicken Fingers" />
+        <h3>Chicken Fingers</h3>
+        <p>Crispy golden chicken fingers served with your choice of sauce.</p>
+        <p><strong>Price:</strong> ₱200</p>
+        <div class="rating" data-rating="4">
+          <span class="star" data-value="1">&#9734;</span>
+          <span class="star" data-value="2">&#9734;</span>
+          <span class="star" data-value="3">&#9734;</span>
+          <span class="star" data-value="4">&#9734;</span>
+          <span class="star" data-value="5">&#9734;</span>
+        </div>
+        <a href="order-item.html?name=Chicken%20Fingers&image=images/chickenfingers.jpg&desc=Crispy%20golden%20chicken%20fingers%20served%20with%20your%20choice%20of%20sauce." class="btn-more">Order Now</a>
+      </div>
+
+      <div class="item" data-price="220" data-rating="5" data-date="2025-08-01">
+        <img src="images/beeftapa.jpg" alt="Beef Tapa" />
+        <h3>Beef Tapa</h3>
+        <p>Marinated beef tapa, perfect for breakfast or any meal.</p>
+        <p><strong>Price:</strong> ₱220</p>
+        <div class="rating" data-rating="5">
+          <span class="star" data-value="1">&#9734;</span>
+          <span class="star" data-value="2">&#9734;</span>
+          <span class="star" data-value="3">&#9734;</span>
+          <span class="star" data-value="4">&#9734;</span>
+          <span class="star" data-value="5">&#9734;</span>
+        </div>
+        <a href="order-item.html?name=Beef%20Tapa&image=images/beeftapa.jpg&desc=Marinated%20beef%20tapa,%20perfect%20for%20breakfast%20or%20any%20meal." class="btn-more">Order Now</a>
+      </div>
+
+      <div class="item" data-price="300" data-rating="5" data-date="2025-09-01">
+        <img src="images/pizza.jpg" alt="Pizza" />
+        <h3>Pizza</h3>
+        <p>Classic pizza with cheese, sauce, and fresh toppings.</p>
+        <p><strong>Price:</strong> ₱300</p>
+        <div class="rating" data-rating="5">
+          <span class="star" data-value="1">&#9734;</span>
+          <span class="star" data-value="2">&#9734;</span>
+          <span class="star" data-value="3">&#9734;</span>
+          <span class="star" data-value="4">&#9734;</span>
+          <span class="star" data-value="5">&#9734;</span>
+        </div>
+        <a href="order-item.html?name=Pizza&image=images/pizza.jpg&desc=Classic%20pizza%20with%20cheese,%20sauce,%20and%20fresh%20toppings." class="btn-more">Order Now</a>
+      </div>
+
+      <div class="item" data-price="260" data-rating="5" data-date="2025-10-01">
+        <img src="images/BEEFPEPPER.jpg" alt="Beef Pepper" />
+        <h3>Beef Pepper</h3>
+        <p>Spicy and savory beef strips with a peppery kick, perfect for meat lovers.</p>
+        <p><strong>Price:</strong> ₱260</p>
+        <div class="rating" data-rating="5">
+          <span class="star" data-value="1">&#9734;</span>
+          <span class="star" data-value="2">&#9734;</span>
+          <span class="star" data-value="3">&#9734;</span>
+          <span class="star" data-value="4">&#9734;</span>
+          <span class="star" data-value="5">&#9734;</span>
+        </div>
+        <a href="order-item.html?name=Beef%20Pepper&image=images/BEEFPEPPER.jpg&desc=Spicy%20and%20savory%20beef%20strips%20with%20a%20peppery%20kick,%20perfect%20for%20meat%20lovers." class="btn-more">Order Now</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Centro Café. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Sorting functionality
+    const sortSelect = document.getElementById('sort');
+    const menuItems = document.getElementById('menu-items');
+    const searchInput = document.getElementById('search');
+
+    sortSelect.addEventListener('change', function() {
+      const itemsArray = Array.from(menuItems.getElementsByClassName('item'));
+      const sortValue = this.value;
+
+      itemsArray.sort((a, b) => {
+        if (sortValue === 'popularity') {
+          return parseFloat(b.getAttribute('data-rating')) - parseFloat(a.getAttribute('data-rating'));
+        } else if (sortValue === 'price-low') {
+          return parseFloat(a.getAttribute('data-price')) - parseFloat(b.getAttribute('data-price'));
+        } else if (sortValue === 'price-high') {
+          return parseFloat(b.getAttribute('data-price')) - parseFloat(a.getAttribute('data-price'));
+        } else if (sortValue === 'newest') {
+          return new Date(b.getAttribute('data-date')) - new Date(a.getAttribute('data-date'));
+        } else {
+          return 0;
+        }
+      });
+
+      itemsArray.forEach(item => menuItems.appendChild(item));
+    });
+
+    // Search functionality
+    searchInput.addEventListener('input', function() {
+      const filter = this.value.toLowerCase();
+      const items = menuItems.getElementsByClassName('item');
+      Array.from(items).forEach(item => {
+        const title = item.getElementsByTagName('h3')[0].innerText.toLowerCase();
+        item.style.display = title.includes(filter) ? "" : "none";
+      });
+    });
+
+    // Interactive rating functionality
+    document.querySelectorAll('.rating').forEach(ratingDiv => {
+      const stars = ratingDiv.querySelectorAll('.star');
+      const ratingValue = parseInt(ratingDiv.dataset.rating);
+
+      // Initialize filled stars based on data-rating
+      stars.forEach((star, i) => {
+        if (i < ratingValue) star.classList.add('filled');
+      });
+
+      stars.forEach(star => {
+        star.addEventListener('mouseover', () => {
+          stars.forEach(s => s.classList.remove('filled'));
+          for (let i = 0; i < star.dataset.value; i++) {
+            stars[i].classList.add('filled');
+          }
+        });
+
+        star.addEventListener('click', () => {
+          ratingDiv.dataset.rating = star.dataset.value;
+        });
+
+        ratingDiv.addEventListener('mouseout', () => {
+          const currentRating = ratingDiv.dataset.rating;
+          stars.forEach(s => s.classList.remove('filled'));
+          for (let i = 0; i < currentRating; i++) {
+            stars[i].classList.add('filled');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

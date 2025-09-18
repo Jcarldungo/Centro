@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Item - Centro Café</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Quick modal styling */
+    #confirmation-modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+      justify-content: center;
+      align-items: center;
+    }
+    #confirmation-modal .modal-content {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 10px;
+      max-width: 400px;
+      text-align: left;
+    }
+    #confirmation-modal button {
+      margin-top: 1rem;
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 6px;
+      background: #333;
+      color: #fff;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <img src="images/centro-logo.jpeg" alt="Centro Café Logo" class="logo" />
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="feature.html">Feature</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section class="specials">
+      <h2 id="item-name">Order Your Item</h2>
+      <img id="item-image" src="images/dubai-chocolate.jpg" alt="Menu Item" 
+           style="max-width: 300px; width: 100%; border-radius: 10px; display: block; margin: 1rem auto;" />
+      <p id="item-desc">Enjoy our delicious item at home! Order now and get it freshly prepared for you.</p>
+      <p><strong>Price per item:</strong> ₱<span id="item-price">150</span></p>
+
+      <form id="order-form" style="max-width: 400px; margin: 2rem auto; text-align: left;">
+        <label for="name">Full Name:</label><br>
+        <input type="text" id="name" name="name" required 
+               style="width: 100%; padding: 0.6rem; margin-bottom: 1rem; border-radius: 6px; border: 1px solid #ccc;" />
+
+        <label for="contact">Contact Number:</label><br>
+        <input type="tel" id="contact" name="contact" required 
+               style="width: 100%; padding: 0.6rem; margin-bottom: 1rem; border-radius: 6px; border: 1px solid #ccc;" />
+
+        <label for="address">Delivery Address:</label><br>
+        <textarea id="address" name="address" rows="3" required 
+                  style="width: 100%; padding: 0.6rem; margin-bottom: 1rem; border-radius: 6px; border: 1px solid #ccc;"></textarea>
+
+        <label for="quantity">Quantity:</label><br>
+        <input type="number" id="quantity" name="quantity" min="1" value="1" required 
+               style="width: 100%; padding: 0.6rem; margin-bottom: 1rem; border-radius: 6px; border: 1px solid #ccc;" />
+
+        <label for="payment">Payment Method:</label><br>
+        <select id="payment" name="payment" required 
+                style="width: 100%; padding: 0.6rem; margin-bottom: 1rem; border-radius: 6px; border: 1px solid #ccc;">
+          <option value="">-- Select Payment --</option>
+          <option value="cod">Cash on Delivery (COD)</option>
+          <option value="gcash">GCash</option>
+          <option value="paypal">PayPal</option>
+          <option value="card">Credit/Debit Card</option>
+        </select>
+
+        <p><strong>Total:</strong> ₱<span id="total-price">150</span></p>
+
+        <button type="submit" class="btn-more" style="width: 100%; text-align: center;">Place Order</button>
+      </form>
+
+      <a href="menu.html" class="btn-more">Back to Menu</a>
+    </section>
+  </main>
+
+  <!-- Confirmation Modal -->
+  <div id="confirmation-modal">
+    <div class="modal-content">
+      <h3>Confirm Your Order</h3>
+      <div id="order-summary"></div>
+      <button id="confirm-btn">Confirm</button>
+      <button id="cancel-btn" style="background:#aaa; margin-left:1rem;">Cancel</button>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 Centro Café. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const itemName = urlParams.get('name');
+    const itemImage = urlParams.get('image');
+    const itemDesc = urlParams.get('desc');
+    const itemPrice = 150; // default price
+
+    if(itemName) document.getElementById('item-name').innerText = itemName;
+    if(itemImage) document.getElementById('item-image').src = itemImage;
+    if(itemDesc) document.getElementById('item-desc').innerText = itemDesc;
+
+    const quantityInput = document.getElementById('quantity');
+    const totalPriceEl = document.getElementById('total-price');
+
+    function updateTotal() {
+      const qty = parseInt(quantityInput.value) || 1;
+      totalPriceEl.innerText = itemPrice * qty;
+    }
+    quantityInput.addEventListener('input', updateTotal);
+
+    const form = document.getElementById('order-form');
+    const modal = document.getElementById('confirmation-modal');
+    const orderSummary = document.getElementById('order-summary');
+    const confirmBtn = document.getElementById('confirm-btn');
+    const cancelBtn = document.getElementById('cancel-btn');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault(); // prevent actual submission
+
+      // Create summary
+      orderSummary.innerHTML = `
+        <p><strong>Name:</strong> ${document.getElementById('name').value}</p>
+        <p><strong>Contact:</strong> ${document.getElementById('contact').value}</p>
+        <p><strong>Address:</strong> ${document.getElementById('address').value}</p>
+        <p><strong>Item:</strong> ${itemName || "Dubai Chocolate"}</p>
+        <p><strong>Quantity:</strong> ${quantityInput.value}</p>
+        <p><strong>Payment:</strong> ${document.getElementById('payment').value}</p>
+        <p><strong>Total Price:</strong> ₱${totalPriceEl.innerText}</p>
+      `;
+
+      modal.style.display = "flex";
+    });
+
+    confirmBtn.addEventListener('click', function() {
+      alert("Your order has been placed successfully!");
+      modal.style.display = "none";
+      form.reset();
+      updateTotal();
+    });
+
+    cancelBtn.addEventListener('click', function() {
+      modal.style.display = "none";
+    });
+  </script>
+</body>
+</html>
